@@ -6,6 +6,10 @@
 
 ## 📋 版本更新日志
 
+### 独立 HTML 更新 — 黑胶播放台
+- `music.html` 采用暖纸色曲库、深蓝油墨与陶橙配色，午夜蓝播放台搭配黑胶唱片和日落中心贴标。
+- 进度与音量采用 DawnUI Tilt Slider 的倾斜气泡。拖动进度可预览目标时间，松手跳转，Esc 取消。保留键盘定位，不新增依赖。Worker 版独立维护，不受此次更新影响。
+
 ### 独立 HTML 更新（2026-10-25）— 播放模式
 - **四种模式**：支持顺序播放、列表循环、单曲循环和随机播放，默认顺序播放；底部控制栏和「待播」列表均可切换。
 - **播放规则**：顺序播放到末尾停止，列表循环回到第一首，单曲循环复用音频重播当前歌曲；单曲循环时仍可手动切换歌曲。
@@ -340,7 +344,9 @@ Cloudflare Worker
 
 ## 📄 许可证
 
-本项目基于 [MIT](LICENSE) 许可证开源。
+本项目自有代码采用 [MIT](LICENSE) 许可证。独立版 `music.html` 中的 **DawnUI Tilt Slider** 不适用 MIT，遵循 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)，仅限非商业用途。商业使用前须另行取得作者授权。分发时请保留文件内的许可全文及以下版权声明：
+
+> Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
 
 ## 🙏 致谢
 
