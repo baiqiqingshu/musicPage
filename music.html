@@ -1138,6 +1138,34 @@ The **licensor** is the individual or entity offering these terms, and the **sof
         const FAVORITES_KEY = 'musicPage.favorites.v1';
         let favorites = [];
         const PLAYBACK_MODE_KEY = 'musicPage.playbackMode.v1';
+
+        function readPreference(name) {
+            try {
+                return localStorage.getItem(`musicPage.${name}.v1`);
+            } catch {
+                return null;
+            }
+        }
+
+        function savePreference(name, value) {
+            try {
+                localStorage.setItem(`musicPage.${name}.v1`, value);
+            } catch {
+                // Keep the current page usable when storage is unavailable.
+            }
+        }
+
+        function initPreferenceSelect(name, direction) {
+            const select = document.getElementById(`${name}Select`);
+            const saved = readPreference(name);
+            if (Array.from(select.options).some(option => option.value === saved)) {
+                select.value = saved;
+            }
+            select.addEventListener('change', () => {
+                if (select.selectedIndex !== -1) savePreference(name, select.value);
+            });
+            buildUiSelect(select, direction);
+        }
         const PLAYBACK_MODES = {
             sequence: { label: '顺序播放', description: '按列表顺序播放，播完后停止' },
             'repeat-all': { label: '列表循环', description: '播完最后一首后，从第一首继续' },
@@ -2525,7 +2553,9 @@ The **licensor** is the individual or entity offering these terms, and the **sof
             }
         }
 
-        setVolume(80);
+        const savedVolume = readPreference('volume');
+        setVolume(/^(?:100|[1-9]?\d)$/.test(savedVolume) ? Number(savedVolume) : Number(volumeSlider.defaultValue));
+        volumeSlider.addEventListener('input', () => savePreference('volume', volumeSlider.value));
         initAudioVisualizer();
         
         function switchMobilePage(pageIndex) {
@@ -2664,8 +2694,8 @@ The **licensor** is the individual or entity offering these terms, and the **sof
         setPlaybackMode(Object.prototype.hasOwnProperty.call(PLAYBACK_MODES, savedPlaybackMode) ? savedPlaybackMode : 'sequence', { persist: false, announce: false });
         updatePlayButton();
         renderProgress();
-        buildUiSelect(document.getElementById('sourceSelect'), 'down');
-        buildUiSelect(document.getElementById('qualitySelect'), 'up');
+        initPreferenceSelect('source', 'down');
+        initPreferenceSelect('quality', 'up');
         document.querySelectorAll('a[href="#library"], a[href="#player"], a[href="#lyrics"]').forEach(link => {
             link.addEventListener('click', event => {
                 event.preventDefault();
